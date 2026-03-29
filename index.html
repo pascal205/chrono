@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrono</title>
+    <style>
+        body{
+            background-color: rgb(60, 54, 54);
+        }
+        .d-center{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .chrono{
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(black, rgb(26, 25, 25), rgb(4, 1, 1));
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            color: white;
+            font-size: 2.5em;
+        }
+        .btn{
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 1.1em;
+        }
+        .cmd button{
+            cursor: pointer;
+        }
+        .demar{
+            background-color: #22c55e;
+            transition: 0.2s;
+        }
+        .demar:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(34, 197, 94, 0.3);
+        }
+        .pause{
+            background-color: #eab308;
+            transition: 0.2s;
+        }
+        .disabled{
+            opacity: 0.60;
+            pointer-events: none;
+        }
+        .pause:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(234, 179, 8, 0.3);
+        }
+        .reini{
+            background-color: #ef4444;
+            transition: 0.2s;
+        }
+        .reini:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(239, 68, 68, 0.3);
+        }
+        .cmd{
+            margin: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container d-center bg">
+        <div class="chrono d-center">
+            <span id="heure">00</span>:
+            <span id="min">00</span>:
+            <span id="sec">00</span>
+        </div>
+        <div class="cmd">
+            <button class="btn demar" onclick="start()">Démarrer</button>
+            <button class="btn pause disabled" id="pause" onclick="resume()">Pause</button>
+            <button class="btn reini" onclick="reinit()">Rénitialiser</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
